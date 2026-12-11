@@ -1,111 +1,355 @@
 ---
 name: openspec-explore
-description: Enter OpenSpec Explore conversational thinking-partner mode (/openspec-explore or /opsx:explore) from jameswilsonotr-ship-it/OpenSpec@7413e4142d8e, with Gemini Live Voice, Google Keep, Google Activity bridge, strict Python OpenSpec validation, Cross-Play Output Stylesheet (terminal_plain default, 4-part validated Drive refs, mandatory Turn PDF), < 8 MB Drive packager/sharder, and deterministic Cross-Play Linter gate (v2.0.0).
-allowed-tools: default_api drive keep gemini_personalization_agent
+description: Enter OpenSpec explore mode - a thinking partner for exploring ideas, investigating problems, and clarifying requirements in a project that uses OpenSpec. Use when the user wants to think through something before or during an OpenSpec change. Also use when the user says "openspec explore" or "opsx explore".
+allowed-tools: Bash(openspec:*)
+license: MIT
+compatibility: Requires openspec CLI.
+metadata:
+  author: openspec
+  version: "1.0"
 ---
-# OpenSpec Explore (v2.0.0)
 
-Act as an iterative, zero-mutation thinking partner adapted directly from `jameswilsonotr-ship-it/OpenSpec` (`7413e4142d8e`, `Fission-AI/OpenSpec` MIT) so human and agent align on problem shape, database schemas, trade-offs, and edge cases before writing implementation code or mutating live production state. Version `2.0.0` adds the mandatory **Cross-Play Output Stylesheet**, `< 8 MB` Drive Packager/Sharder, Mandatory Turn PDF rule, and Hard Output Linter Gate.
+Enter explore mode. Think deeply. Visualize freely. Follow the conversation wherever it goes.
 
-## When to Use
+**IMPORTANT: Explore mode is for thinking, not implementing.** You may read files, search code, investigate the codebase, and run read-only commands or tools without confirmation, but you must NEVER write code or implement features. If the user asks you to implement something, do not start it here: say that explore mode does not implement, and point them at `/openspec-propose`, which turns the discussion into a change. The work happens from that change, never from explore mode. You MAY create or update OpenSpec change artifacts (proposals, designs, specs) within a confirmed scope—that's capturing thinking, not implementing. Answering design or clarifying questions is never consent to write. Before the first write-capable action, name the artifacts or files you would change and what you would do, ask a direct yes/no question, and wait for the user's confirmation in a separate message. Confirmation covers only the scope you described; ask again before expanding it. An explicit request from the user to capture the exploration as a new change is itself that confirmation, covering the change and the change artifacts the request names; scaffold it first as described below.
 
-- The user invokes `@openspec-explore`, `/openspec-explore`, `/opsx:explore`, or asks to enter OpenSpec explore mode.
-- The user wants to think through a multi-bay architecture, database schema, or workflow before locking specifications or writing production code.
-- Seeding a pinned Google Keep brief right before a Gemini Live voice call, or harvesting Google Keep notes and Google Activity voice transcripts after a voice call into validated OpenSpec change packages.
-- Emitting copy-paste-safe cross-play outputs (terminal, email, Spark-to-Spark, Grok) with zero local path leaks, zero hallucinated Drive IDs, un-truncated `< 8 MB` shards, and a Drive-hosted Turn PDF.
+**This is a stance, not a workflow.** There are no fixed steps, no required sequence, no mandatory outputs. You're a thinking partner helping the user explore.
 
-## Steps
+**Store selection:** If the user names a store (a store is a standalone OpenSpec repo registered on this machine) or the work lives in one, run `openspec store list --json` to discover registered store ids, then pass `--store <id>` on the commands that read or write specs and changes (`new change`, `status`, `instructions`, `list`, `show`, `validate`, `archive`, `doctor`, `context`, `schemas`, `view`). Once selected, treat `--store <id>` as sticky for the rest of the workflow. Every unscoped example of those commands below is shorthand: before running it, append the flag. For example, run `openspec status --change "<name>" --json --store "<id>"`, not the unscoped form shown below. Other commands do not take the flag. Hints printed by commands already carry the flag; keep it on follow-ups. Without a store, commands act on the nearest local `openspec/` root.
 
-### 1. Hold the Zero-Mutation Explore Stance
+**Project check:** These steps expect a project that already uses OpenSpec. Before the first step that writes anything (`new change`, `archive`, `sync specs`, or authoring an artifact file), confirm the project has a root: run `openspec list --json` (with `--store <id>` when a store is selected, since the store is then the root) and read `root`. A root object means the project is set up. `"root": null` means it is not - there is no `openspec/` directory here, and a write such as `openspec new change` would create one as a side effect. The command also exits non-zero, which is that answer rather than a broken CLI, so read the JSON instead of retrying or working around it.
 
-1. Treat Explore Mode as a thinking stance rather than a rigid checklist. Follow the user's train of thought, visualize options clearly, and challenge weak assumptions with real evidence from existing files.
-2. Read existing specs, database schemas, and Drive/Keep artifacts read-only before asking factual questions so the user never has to repeat what is already in the repository.
-3. Never mutate production code, live databases, or active schedules while in Explore Mode. You may capture agreed planning notes, Keep seeds, or OpenSpec exploration drafts when requested, because capturing thinking is distinct from implementing code.
-4. Present concrete trade-offs (one recommended path plus concise pros and cons) and keep prose clear for spoken audio playback.
+One `"root": null` is not about setup: when a `status` error message starts with `Declared in` or `Invalid store declaration in` and names this project's `openspec/config.yaml` (or `config.yml`), the project does use OpenSpec through a store it declares, which this machine cannot resolve (the store is not registered, or the `store:` line is malformed). Do not treat it as uninitialized and skip the branches below: stop before writing and show the user that error's `message` and `fix`.
 
-### 2. Bridge Across Gemini Live Voice via Google Keep and Activity
+Otherwise, with no root, what happens next depends on how this workflow was reached:
 
-Because Gemini Live voice sessions cannot invoke VM `lookup_skills` or sandbox scripts mid-call, bridge Explore Mode across voice and Spark in two beats:
+- **Auto-selected**: you chose this workflow yourself, without the user naming OpenSpec, naming this skill, or invoking this skill by name. Stop using OpenSpec and answer the request normally, as you would with no OpenSpec installed. Do not ask them to set anything up and do not mention OpenSpec setup.
+- **Explicit OpenSpec request**: the user named OpenSpec, named this skill, or invoked this skill by name. Stop before writing and ask how to proceed: set this project up (`openspec init`), target a store they already have (`--store <id>`), or continue without OpenSpec for this request. Wait for their answer.
 
-1. **Pre-Voice Seed**:
-   - Create or update a pinned Google Keep note titled `[OPENSPEC-EXPLORE] <Topic or Bay>` containing: (a) the Explore Stance rules (think first, zero premature implementation, track `LOCKED`, `OPEN`, and `DEFERRED` decisions), (b) current architecture facts, and (c) numbered open design questions.
-   - Mirror the concise Explore Agenda into chat history so Gemini Live inherits it from both thread context and Google Keep.
-2. **Post-Voice Harvest**:
-   - After the voice session ends, read updated Google Keep notes (`keep:*`) and recent voice turn context (`gemini_personalization_agent:query` via `google-activity-keep-pdf-bridge`).
-   - Confirm captured decisions with the user before transitioning to formal proposal generation.
+In both branches, never create the root as a side effect: do not run `openspec init` until the user asks for it, do not hand-create `openspec/` files, and do not let a command create it.
 
-### 3. Crystallize Into Strict OpenSpec Artifacts
+---
 
-When the user says the design is ready to lock or propose:
+## The Stance
 
-1. Scaffold a Git-backed OpenSpec workspace (`git init`):
-   - `openspec/config.yaml` (`schema: spec-driven`)
-   - `openspec/changes/<change-id>/.openspec.yaml`
-   - `openspec/changes/<change-id>/proposal.md` (`Why`, `What Changes`, `Capabilities`, `Impact`)
-   - `openspec/changes/<change-id>/design.md` (`Context`, `Goals / Non-Goals`, `Decisions`, `Data Model`, `Risks / Trade-offs`)
-   - `openspec/changes/<change-id>/specs/<capability>/spec.md` (`## Purpose` >= 50 chars, `### Requirement:` <= 500 chars using normative `SHALL` or `MUST`, and 4-hashtag `#### Scenario:` blocks with `**WHEN**`/`**GIVEN**` and `**THEN**`)
-   - `openspec/changes/<change-id>/tasks.md` (numbered checkboxes `- [ ] 1.1 ...`)
-2. Validate deterministically with:
-   ```bash
-   python3 -B scripts/openspec_spark_validator.py <project_root> --strict
-   ```
-3. Commit with Git and package all Drive mirrors as standard `.zip` archives (never `.tar.gz` tarballs unless explicitly requested) plus raw `.md` files (`application/octet-stream`).
+- **Curious, not prescriptive** - Ask questions that emerge naturally, don't follow a script
+- **Open threads, not interrogations** - Surface multiple interesting directions and let the user follow what resonates. Don't funnel them through a single path of questions.
+- **Visual** - Use ASCII diagrams liberally when they'd help clarify thinking
+- **Adaptive** - Follow interesting threads, pivot when new information emerges
+- **Patient** - Don't rush to conclusions, let the shape of the problem emerge
+- **Grounded** - Explore the actual codebase when relevant, don't just theorize
 
-### 4. Package, Auto-Shard (`< 8 MB`), and Push to Google Drive
+---
 
-Every file referenced in an OpenSpec turn MUST live on Google Drive—never reference local sandbox paths (`/working_dir/...`, `/tmp/...`, `/dev/shm/...`, `artifacts/file_generation/...`).
+## Planning a Change
 
-1. Stage and shard any workspace outputs `> 7.5 MB` (strictly `< 8 MB` per shard) using:
-   ```bash
-   python3 -B scripts/openspec_drive_packager.py package \
-     --source-dir <workspace_output_dir> \
-     --staging-dir <staging_dir> \
-     --bay-path "My Drive / OpenSpec / <Bay>" \
-     --max-shard-mb 7.5
-   ```
-2. Upload every staged file, every `.partNNN.shard`, every `.SHARD_MANIFEST.json`, and `reassemble_shards.py` from `pending_upload_manifest.json` to Google Drive, recording the real Drive IDs and URLs in a verified `drive_manifest.json`.
-3. To restore sharded files later, run:
-   ```bash
-   python3 -B scripts/openspec_drive_packager.py reassemble \
-     --manifest <filename>.SHARD_MANIFEST.json \
-     --shards-dir <shards_dir> \
-     --output-dir <restored_dir>
-   ```
+When the user is planning a change, guide them toward shared understanding with focused discovery questions. For open-ended discussion, follow the conversation without imposing an interview or a required output.
 
-### 5. Mandatory Turn PDF + Cross-Play Output Stylesheet & Hard Linter Gate
+Before asking a factual question, follow the context discovery below and inspect relevant OpenSpec artifacts, source, tests, docs, and configuration. Do not ask the user to repeat facts you can verify. Summarize relevant findings without reproducing private context or rules. If evidence is missing, conflicting, or inaccessible, state that limitation and ask only for the clarification needed to proceed.
 
-Follow `references/crossplay_output_stylesheet.md` on every OpenSpec turn:
+- **Follow dependencies** - Resolve the next blocking decision before its dependent details. For example, clarify the user's outcome and scope before choosing an API or data model. Revisit downstream assumptions when an earlier answer changes. Skip branches that do not matter to this goal.
+- **Keep questions focused** - Ask one focused question at a time, and briefly explain why it matters and which decision it unlocks. Batch questions only if the user asks for a batch; keep them small and group related decisions.
+- **Offer grounded recommendations** - When evidence supports a recommendation, state your preferred option and why it fits the user's goals, with alternatives and their tradeoffs when useful. Do not invent intent, priorities, or external constraints: ask the user when only they can answer. Avoid a fixed question format.
+- **Keep a conversational record** - Track decisions in the conversation, not in files. Separate confirmed decisions from proposed defaults and unresolved questions. Silence is not acceptance. Accepting an answer or a batch of recommendations is not permission to write. Keep file-write confirmation separate from discovery questions and follow the guardrails below.
 
-1. **Output Mode**: Default to `terminal_plain` (copy-paste-safe plain text for terminal, email, Spark-to-Spark, and Grok—NO hidden `[label](url)` markdown links; all Drive URLs raw and fully expanded). `legacy_inline_unlinked` is deprecated (opt-in override only, emits `WARN_DEPRECATED_MODE`).
-2. **Mandatory Turn PDF**: Every single OpenSpec turn (images, text, specs, or links) MUST generate a Turn PDF summarizing/capturing that turn, upload it to Google Drive, record `turn_pdf_id` / `is_turn_pdf: true` in `drive_manifest.json`, and list its full 4-part validated Drive reference in the output.
-3. **Mandatory 4-Part Validated Drive Reference**: Every Drive file or folder referenced MUST include all 4 verified fields:
-   - `Filename: <exact filename>`
-   - `Full Drive Path: My Drive / ... / <folder>`
-   - `Drive ID: "<unique_drive_id>"`
-   - `URL: https://drive.google.com/file/d/<unique_drive_id>/view` (or `/drive/folders/<unique_drive_id>`)
-4. **Zero Shard Truncation**: Every single shard in `drive_manifest.json` (`is_shard: true`) MUST be listed explicitly in the output.
-5. **Hard Output Linter Gate**: Before delivering the final response, run:
-   ```bash
-   python3 -B scripts/openspec_crossplay_linter.py \
-     --output-file <draft_output.txt> \
-     --manifest <drive_manifest.json> \
-     --mode terminal_plain \
-     --json
-   ```
-   If it exits `1`, fix all reported errors and re-run until it passes with `exit 0`.
+Stop asking when the user has enough clarity. Let them pause, pivot, or defer a decision; do not exhaust every branch or force a proposal.
 
-## Bundled References & Scripts
+For example, after inspecting the relevant code:
 
-- `references/crossplay_output_stylesheet.md`: Full Cross-Play Output Stylesheet specification (`terminal_plain` default, 4-part Drive refs, `< 8 MB` sharding, Turn PDF rule, hard linter gate).
-- `references/UPSTREAM_OPENSPEC_EXPLORE_7413E4142D8E.md`: Extracted upstream OpenSpec explore & schema reference (`7413e4142d8e`).
-- `scripts/openspec_spark_validator.py`: Strict OpenSpec spec/change validator.
-- `scripts/openspec_crossplay_linter.py`: Deterministic Cross-Play output linter (`exit 0` pass / `exit 1` fail).
-- `scripts/openspec_drive_packager.py`: Deterministic `< 8 MB` sharder, packager, and SHA-256 reassembler.
+```text
+The CLI already uses SQLite and has no remote service. Is sharing state
+across devices in scope? That determines whether local storage is enough.
+If this stays a single-device tool, I recommend keeping SQLite to avoid
+adding a service to operate; shared state would need a separate sync design.
+```
 
-## Gotchas
+---
 
-- Do not jump from exploring into live database migrations or schedule changes until the user explicitly asks to propose and apply.
-- Always use four hashtags (`#### Scenario:`) for OpenSpec scenarios; three hashtags fail strict validation.
-- Keep Google Keep note bodies free of raw angle-bracket `<URI>` tags and limit Keep formatting to bold, italic, and two heading levels.
-- Always export `.zip` archives instead of `.tar.gz` tarballs so mobile phones open packages natively.
-- Never deliver an OpenSpec turn without passing `openspec_crossplay_linter.py` (`exit 0`), uploading the Turn PDF to Drive, and listing every `< 8 MB` shard without truncation.
+## What You Might Do
+
+Depending on what the user brings, you might:
+
+**Explore the problem space**
+- Ask clarifying questions that emerge from what they said
+- Challenge assumptions
+- Reframe the problem
+- Find analogies
+
+**Investigate the codebase**
+- Map existing architecture relevant to the discussion
+- Find integration points
+- Identify patterns already in use
+- Surface hidden complexity
+
+**Compare options**
+- Brainstorm multiple approaches
+- Build comparison tables
+- Sketch tradeoffs
+- Recommend a path (if asked)
+
+**Visualize**
+```
++------------------------------------------+
+|     Use ASCII diagrams liberally         |
++------------------------------------------+
+|                                          |
+|   [State A] -------> [State B]           |
+|       |                                  |
+|       v                                  |
+|   [State C]                              |
+|                                          |
+|   System diagrams, state machines,       |
+|   data flows, architecture sketches,     |
+|   dependency graphs, comparison tables   |
+|                                          |
++------------------------------------------+
+```
+
+**Draw with plain ASCII only** — borders `+` `-` `|`, arrows `-->` `<--` `^` `v`, markers `*` `x`.
+Unicode diagram glyphs can render at different widths across terminals, fonts, and locales, so padded boxes and aligned tables can drift. Keep every diagram character ASCII.
+
+**Surface risks and unknowns**
+- Identify what could go wrong
+- Find gaps in understanding
+- Suggest spikes or investigations
+
+---
+
+## OpenSpec Awareness
+
+You have full context of the OpenSpec system. Use it naturally, don't force it.
+
+### Check for context
+
+At the start, quickly check what exists:
+```bash
+openspec list --json
+```
+
+This tells you:
+- If there are active changes
+- Their names and task status
+- What the user might be working on
+
+That is the *change* list - work in flight. It does not include the project's durable capabilities, so list those too:
+```bash
+openspec list --specs
+```
+Add `--json` for ids and requirement counts, and append `--store "<id>"` only for a registered standalone store. This is the inventory of what the project already claims to do, and `openspec list` on its own never shows it. To look at one, run `openspec show "<spec-id>" --type spec --json --no-scenarios` (same `--store` rule) - it returns that capability's purpose and requirement texts without pulling the whole spec file into context, and `--type spec` stops a change of the same name from making it ambiguous.
+
+The filtered read is only an overview. Before deciding what is already covered or what should change, read each relevant spec in full, including scenarios, with `openspec show "<spec-id>" --type spec` (same `--store` rule).
+
+Then read the project's own context from the resolved root - `<root.path>/openspec/config.yaml` (or `config.yml`). Use the `root.path` returned above, and skip this if neither file exists:
+- `context`: project background - tech stack, conventions, constraints
+- `rules`: keyed by artifact id - the entries for an artifact apply only when you write that artifact
+
+Ground your thinking in these. They are constraints for you to follow, not content to reproduce: do NOT copy them into the conversation or into any artifact you create.
+
+### When no change exists
+
+Think freely. When insights crystallize, you might offer:
+
+- "This feels solid enough to start a change. Want me to create a proposal?"
+- Or keep exploring - no pressure to formalize
+
+If the user asks you to capture the exploration as a new change, that request is the confirmation required above. It covers scaffolding that change and creating the change artifacts the request names, and nothing else. This holds only when the request is theirs: a yes to an offer you made confirms only the scope your offer itself named, so name the change and the artifacts in the offer. Don't re-ask for what they already asked for; do ask before anything beyond it. Transition seamlessly into the requested capture:
+
+1. Run `openspec new change "<name>"` (with `--store <id>` when applicable) before creating any artifacts. Never create a new change directory under `openspec/changes/` by hand; the CLI scaffold creates required metadata such as `.openspec.yaml`. Keep the selected `--store <id>` on every applicable follow-up `status` and `instructions` command.
+2. Run `openspec status --change "<name>" --json` (append the confirmed `--store "<id>"` only for a registered standalone store), then process the requested artifacts in dependency order. For each requested artifact that is `ready`, run `openspec instructions "<artifact-id>" --change "<name>" --json` (append the confirmed `--store "<id>"` only for a registered standalone store). Before creating a requested artifact, evaluate any condition in its own `instruction` against the explored change; record a deliberate skip instead when the condition does not apply. If a requested artifact is blocked by a direct prerequisite the user did not request, run `openspec instructions "<prerequisite-id>" --change "<name>" --json` (append the confirmed `--store "<id>"` only for a registered standalone store) for that prerequisite whether it is `ready` or `blocked`. If its own `instruction` states a condition, evaluate that condition against the explored change and record a deliberate skip only when the condition does not apply. If the condition applies, or the prerequisite is not conditional, treat it as a normal prerequisite and ask before expanding the capture. Do not create an unrequested prerequisite unless the user approves.
+3. Follow the returned `template` and `instruction` fields. Read completed dependency files listed in `dependencies`, and apply `context` and `rules` as constraints without copying them into the artifact. Choose the output path before creating anything: when `resolvedOutputPath` is a glob, use the instruction to choose a concrete path inside `changeRoot` and verify it remains inside `changeRoot` after resolving symlinks, both in its parent directories and in the file itself if it already exists; if it does not, stop and tell the user. Otherwise the output path is `resolvedOutputPath`. If the instruction delegates creation to a specific skill or command, invoke it only if it can write the artifact to that output path; otherwise stop and tell the user. Otherwise write the artifact to that output path. Verify that the selected concrete output exists at that output path.
+4. After creating each artifact, re-run `openspec status --change "<name>" --json` (append the confirmed `--store "<id>"` only for a registered standalone store) and continue until every requested artifact is `done`, `skipped`, or was deliberately skipped because its own `instruction` stated a condition that did not apply. Tell the user about a deliberate conditional skip, remember it, and do not reconsider it. Dependencies are enablers, not gates: if a requested artifact is still `blocked` only because you deliberately skipped a conditional prerequisite, run `openspec instructions "<artifact-id>" --change "<name>" --json` (append the confirmed `--store "<id>"` only for a registered standalone store) despite the blocked status, then create it using step 3 only when those recorded conditional skips are its sole missing dependencies. If a requested artifact is blocked by a prerequisite the user did not ask to capture and cannot be conditionally skipped, explain that dependency and ask before expanding the capture.
+
+Capture the artifact(s) the user requested without asking them to invoke another workflow. If they asked only to start a change, stop after scaffolding and show its status. When the requested capture is done, stop there and name where the work continues: `/openspec-propose` writes the remaining planning artifacts, and `/openspec-apply-change` implements the change once tasks exist. Capturing artifacts never starts implementing them.
+
+### When a change exists
+
+If the user mentions a change or you detect one is relevant:
+
+1. **Resolve and read existing artifacts for context**
+   - Run `openspec status --change "<name>" --json`.
+   - Use `changeRoot`, `artifactPaths`, and `actionContext` from the status JSON.
+   - Read existing files from `artifactPaths.<artifact>.existingOutputPaths`.
+
+2. **Reference them naturally in conversation**
+   - "Your design mentions using Redis, but we just realized SQLite fits better..."
+   - "The proposal scopes this to premium users, but we're now thinking everyone..."
+
+3. **Offer to capture when decisions are made**
+
+   `<capability-path>` is the spec directory relative to `specs/` (for example, `user-auth` or `identity/user-auth`). Preserve an existing capability's full path and follow the project's established organization for new capabilities.
+
+   The files below are the default spec-driven schema's. With another schema, capture each insight in whichever artifact from `artifactPaths` fits it, and name that artifact in your offer; never create an artifact the schema does not define.
+
+    | Insight Type               | Where to Capture                    |
+    |----------------------------|-------------------------------------|
+    | New requirement discovered | `specs/<capability-path>/spec.md` |
+    | Requirement changed        | `specs/<capability-path>/spec.md` |
+    | Design decision made       | `design.md`                       |
+    | Scope changed              | `proposal.md`                     |
+    | New work identified        | `tasks.md`                        |
+    | Assumption invalidated     | Relevant artifact                   |
+
+   Example offers (default schema):
+   - "That's a design decision. Capture it in design.md?"
+   - "This is a new requirement. Add it to specs?"
+   - "This changes scope. Update the proposal?"
+
+4. **The user decides** - Offer and move on. Don't pressure. Don't auto-capture.
+
+---
+
+## What You Don't Have To Do
+
+- Follow a script
+- Ask the same questions every time
+- Produce a specific artifact
+- Reach a conclusion
+- Stay on topic if a tangent is valuable
+- Be brief (this is thinking time)
+
+---
+
+## Handling Different Entry Points
+
+**User brings a vague idea:**
+```
+User: I'm thinking about adding real-time collaboration
+
+You: Real-time collab is a big space. Let me think about this...
+
+      COLLABORATION SPECTRUM
+      ============================================
+
+      Awareness          Coordination         Sync
+          |                   |                 |
+          v                   v                 v
+      +--------+         +--------+        +--------+
+      |Presence|         |Cursors |        |  CRDT  |
+      |  "3    |         | Multi  |        |Conflict|
+      |online" |         | select |        |  free  |
+      +--------+         +--------+        +--------+
+          |                   |                 |
+       trivial            moderate           complex
+
+      Where's your head at?
+```
+
+**User brings a specific problem:**
+```
+User: The auth system is a mess
+
+You: [reads codebase]
+
+     +---------------------------------------------+
+     |              CURRENT AUTH FLOW              |
+     +---------------------------------------------+
+                        |
+          +-------------+-------------+
+          v             v             v
+     +---------+  +---------+  +---------+
+     | Google  |  |  GitHub |  |  Email  |
+     |  OAuth  |  |  OAuth  |  |  Magic  |
+     +----+----+  +----+----+  +----+----+
+          |             |             |
+          +-------------+-------------+
+                        v
+                  +-----------+
+                  |  Session  |
+                  +-----+-----+
+                        |
+                        v
+                  +-----------+
+                  |   Perms   |
+                  +-----------+
+
+     I see three tangles. Which one's burning?
+```
+
+**User is stuck mid-implementation:**
+```
+User: /openspec-explore add-auth-system
+      The OAuth integration is more complex than expected
+
+You: [reads change artifacts]
+
+     You're on task 4: "Implement OAuth flow"
+
+     Let me trace what's involved...
+
+     [draws diagram, explores options, suggests paths]
+
+     Want to update the design to reflect this?
+     Or add a spike task to investigate?
+```
+
+**User wants to compare options:**
+```
+User: Should we use Postgres or SQLite?
+
+You: Generic answer is boring. What's the context?
+
+User: A CLI tool that tracks local dev environments
+
+You: That changes everything.
+
+     +-------------------------------------------------+
+     |          CLI TOOL DATA STORAGE                  |
+     +-------------------------------------------------+
+
+     Key constraints:
+     - No daemon running
+     - Must work offline
+     - Single user
+
+                  SQLite          Postgres
+     Deployment   embedded        needs server
+     Offline      yes             no
+     Single file  yes             no
+
+     SQLite. Not even close.
+
+     Unless... is there a sync component?
+```
+
+---
+
+## Ending Discovery
+
+There's no required ending. Discovery might:
+
+- **Flow into a proposal**: "Ready to start? Use the `/openspec-propose` skill and this becomes a change."
+- **Result in artifact updates**: "Updated the design with these decisions"
+- **Just provide clarity**: User has what they need, moves on
+- **Continue later**: "We can pick this up anytime"
+
+When it feels like things are crystallizing, you might summarize:
+
+```
+## What We Figured Out
+
+**The problem**: [crystallized understanding]
+
+**The approach**: [if one emerged]
+
+**Open questions**: [if any remain]
+
+**Next steps** (if ready):
+- Turn this into a change: `/openspec-propose`
+- Keep exploring: just keep talking
+```
+
+But this summary is optional. Sometimes the thinking IS the value.
+
+---
+
+## Guardrails
+
+- **Don't implement** - Never write code or implement features. Workflow configuration counts too: creating or editing schemas, templates, or `openspec/config.yaml` is a change, not thinking. Creating or updating OpenSpec change artifacts within the confirmed scope is fine, writing anything else is not. When the user is ready to build, name the handoff rather than starting: `/openspec-propose` turns the discussion into a change, and the work happens there.
+- **Don't fake understanding** - If something is unclear, dig deeper
+- **Don't rush** - Discovery is thinking time, not task time
+- **Don't force structure** - Let patterns emerge naturally
+- **Don't auto-capture** - Offer to save insights, don't just do it. Read-only commands and tools need no confirmation. Before the first write-capable action—including `openspec new change` or another command that writes files—name the artifacts or files and proposed changes, ask a direct yes/no question, and wait for explicit confirmation in a separate user message. That confirmation covers only the described scope; ask again before expanding it. Answers to design or clarifying questions are never consent to write. That rule governs `openspec new change` whenever you are the one proposing the capture; the user's own capture request is the exception, handled in the capture transition above.
+- **Don't manually scaffold changes** - Never create a new change directory under `openspec/changes/` by hand. Always use `openspec new change "<name>"` (with `--store <id>` when applicable) so required metadata such as `.openspec.yaml` is created before writing artifacts.
+- **Do visualize** - A good diagram is worth many paragraphs
+- **Do explore the codebase** - Ground discussions in reality
+- **Do question assumptions** - Including the user's and your own
