@@ -1,0 +1,28 @@
+{
+  "schema": "skill_ir.v1",
+  "name": "openspec-explore",
+  "version": "2.0.0",
+  "upstream_fork": "https://github.com/jameswilsonotr-ship-it/OpenSpec",
+  "pinned_commit": "7413e4142d8e1639f03dd718f654b771cc2b874d",
+  "archive_format": "zip",
+  "output_policy": {
+    "default_mode": "terminal_plain",
+    "deprecated_modes": [
+      "legacy_inline_unlinked"
+    ],
+    "stylesheet": "references/crossplay_output_stylesheet.md",
+    "mandatory_turn_pdf": true,
+    "max_shard_mb": 7.5,
+    "four_part_drive_ref": true,
+    "linter_script": "scripts/openspec_crossplay_linter.py",
+    "packager_script": "scripts/openspec_drive_packager.py"
+  },
+  "modes": [
+    "explore_chat",
+    "seed_voice_keep",
+    "harvest_voice_to_propose",
+    "validate_strict",
+    "package_and_shard",
+    "crossplay_lint"
+  ]
+}

@@ -1,0 +1,28 @@
+name: Verify Fleet OpenSpec Changes & 1A-5A Offline Suite (<2s)
+
+on:
+  push:
+    paths:
+      - 'openspec/changes/crossplay-output-contract/**'
+      - 'openspec/changes/wedding-ssot-canon-1a-5a/**'
+      - 'openspec/changes/indiana-sd29-compliance-and-budget/**'
+      - 'skills/openspec-explore/**'
+      - 'tests/verify-1a-5a-offline/**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Fleet OpenSpec Changes Strictly
+        run: python3 -B tests/verify-1a-5a-offline/validate_fleet_openspec_changes.py
+      - name: Run 1A-5A Portable Offline Suite (<2.0s SLA)
+        run: |
+          mkdir -p /tmp/ci_1a_5a_unzip
+          unzip -q tests/verify-1a-5a-offline/VESPER_1A_5A_PORTABLE_CI_TEST_v1.0.0.zip -d /tmp/ci_1a_5a_unzip
+          cd /tmp/ci_1a_5a_unzip && python3 -B verify_1a_5a_offline.py

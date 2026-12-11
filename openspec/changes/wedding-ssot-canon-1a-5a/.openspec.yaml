@@ -1,0 +1,10 @@
+schema: spec-driven
+change_id: wedding-ssot-canon-1a-5a
+status: proposed_ready_for_apply
+created: "2026-12-11"
+locked_decisions:
+  - 1A_UNIFIED_VESPER_WEDDING_MASTER_SSOT
+  - 2A_BAY21_EXPORT_ONLY_UNTIL_22_OF_22_HYDRATED
+  - 3A_BUNNY_F6E2D8_AND_OLIVIA_ZERO_TATTOOS
+  - 4A_HUMAN_ONLY_CINC_BUNNY_D1_D7_PROMOTION
+  - 5A_PORTABLE_OFFLINE_CI_ZIP_LE_7_5MB_LT_2S

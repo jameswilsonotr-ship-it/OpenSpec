@@ -1,0 +1,302 @@
+{
+  "package": "VESPER_1A_5A_PORTABLE_CI_TEST_v1.0.0.zip",
+  "generated_date": "2026-12-11",
+  "file_count": 59,
+  "files": [
+    {
+      "path": ".github/workflows/verify-1a-5a-offline.yml",
+      "size_bytes": 430,
+      "sha256": "a38acc2b75794541ad683dc14f8cc9911bb065e8ccbb56b19484f92aaef38002"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 55,
+      "sha256": "9260a9f973c61698a77c199a4c5b44e48ab5a3f398bb2cfd7d4be74ca2d91b36"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1492,
+      "sha256": "ff9d9f64252aa7af6ce79c0f4055254887b27a75cdb9a36fcd908890690d9136"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_01_bunny.sqlite",
+      "size_bytes": 53248,
+      "sha256": "8b03e9c383b388836d3637bf97b2287902bf9b7675be804299612d74c3b21b77"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_02_olivia.sqlite",
+      "size_bytes": 53248,
+      "sha256": "44aa8089cca807b5c07e984fa5d0d4aee92de74b0221dc26e283f22a65995cdd"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_03_vesper.sqlite",
+      "size_bytes": 53248,
+      "sha256": "5d9d6de672f93563b83ee5c15f4a53e042a9d451fdbae98273081350ec41e43b"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_04_valerie.sqlite",
+      "size_bytes": 53248,
+      "sha256": "e6b6909e9ac934f2345711c006d9fbdea4ad162aaa46c3e560bcf6bd37b31281"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_05_shauna.sqlite",
+      "size_bytes": 53248,
+      "sha256": "c6b570c8871d25e92ec3ba3dd5bfc969b7bc371a89cba834471f64824e221469"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_06_penelope.sqlite",
+      "size_bytes": 53248,
+      "sha256": "96ad47187b109c1b37e2a30e62faa7f005dc523a6d8353db3213319dfa518822"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_07_rachel.sqlite",
+      "size_bytes": 53248,
+      "sha256": "e7364323faac81deaf942ac6c896b3fda188247eac83ff9d56f38e3af5922f61"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_08_crystal.sqlite",
+      "size_bytes": 53248,
+      "sha256": "5236610295f421844c788b28c4828dcf67f1c2a77227bf7f884c17cd791511be"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_09_eve.sqlite",
+      "size_bytes": 53248,
+      "sha256": "b2a52e3c4f926142eb86ccae53daefc3ac0f0e58f0bd474445427bf97edaef8c"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_10_gabriella.sqlite",
+      "size_bytes": 53248,
+      "sha256": "aa5e81db4f95f5867b2180046a17164111ca9241856f9271193493d43180000a"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_11_jane.sqlite",
+      "size_bytes": 53248,
+      "sha256": "e9b0d2df7b5dabc8a0b82d39bf7611c78324993821088182a80ba3a97d02faae"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_12a_miss_root_day.sqlite",
+      "size_bytes": 53248,
+      "sha256": "706a3d92eba8a87a38e31cc3f9153c1627d583e33efb5fd30ac65c9a22db9450"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_12b_la_siren_night.sqlite",
+      "size_bytes": 53248,
+      "sha256": "d0aee10ed88caedbc8104b846ad5cf82fc5bc6cacde960598c8ac8b42b2d5098"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_13_olette.sqlite",
+      "size_bytes": 53248,
+      "sha256": "f53ecb04374d5a828a33f050a8c47fee28a6ddb2f7191de4c4eb7fbafbd541a5"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_14a_angela_immutable.sqlite",
+      "size_bytes": 53248,
+      "sha256": "5c5f5702a2e0f5beb522bfcce097b3f15a2ec749f1142247d9460f562a5f9064"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_14b_rusla.sqlite",
+      "size_bytes": 53248,
+      "sha256": "27037cc96462e9d09a5b3a5188790684fb9b97e791f7247bc367f488d70e9004"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_15a_octavia.sqlite",
+      "size_bytes": 53248,
+      "sha256": "ac0cf01cfc29cffd8f1428d1d2dc597129fa0f1df8ac23f0149f6ff34b74e98c"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_15b_orchid.sqlite",
+      "size_bytes": 53248,
+      "sha256": "f4beecfb3e6fc509455e7ac4dee3564bb6774b89acd7363024296e2bd47010a5"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_16a_ophelia.sqlite",
+      "size_bytes": 53248,
+      "sha256": "7178eb4e30fdf3cc91b280e28a10e4bfa988da2f89457259b93ab6f3aa583c0d"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_16b_vixen.sqlite",
+      "size_bytes": 53248,
+      "sha256": "66bde715c1c7bfb19d8dc959a6ebb75a3138cb6ccada73cdb7025010529ac7be"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_17a_rook_m14b_anthro.sqlite",
+      "size_bytes": 53248,
+      "sha256": "ca7c8f843f3d605a4b2abb61baa5da267caee54adf0a976f84e5949989ac983f"
+    },
+    {
+      "path": "fixtures/bay21_leaves_full_22/char_17b_rook_m14_k9.sqlite",
+      "size_bytes": 53248,
+      "sha256": "4052d1d4b0e9b1949a2b78ad132b9587ead11f38dcfa80d167f737ec67cb6df1"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_01_bunny.sqlite",
+      "size_bytes": 53248,
+      "sha256": "8b03e9c383b388836d3637bf97b2287902bf9b7675be804299612d74c3b21b77"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_02_olivia.sqlite",
+      "size_bytes": 53248,
+      "sha256": "44aa8089cca807b5c07e984fa5d0d4aee92de74b0221dc26e283f22a65995cdd"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_03_vesper.sqlite",
+      "size_bytes": 53248,
+      "sha256": "5d9d6de672f93563b83ee5c15f4a53e042a9d451fdbae98273081350ec41e43b"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_04_valerie.sqlite",
+      "size_bytes": 53248,
+      "sha256": "e6b6909e9ac934f2345711c006d9fbdea4ad162aaa46c3e560bcf6bd37b31281"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_05_shauna.sqlite",
+      "size_bytes": 53248,
+      "sha256": "04e4b4fb04fd35ce16d7a2f2eee308da98abc20f46414c167daa8e9adef544c7"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_06_penelope.sqlite",
+      "size_bytes": 53248,
+      "sha256": "96ad47187b109c1b37e2a30e62faa7f005dc523a6d8353db3213319dfa518822"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_07_rachel.sqlite",
+      "size_bytes": 53248,
+      "sha256": "e7364323faac81deaf942ac6c896b3fda188247eac83ff9d56f38e3af5922f61"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_08_crystal.sqlite",
+      "size_bytes": 53248,
+      "sha256": "5236610295f421844c788b28c4828dcf67f1c2a77227bf7f884c17cd791511be"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_09_eve.sqlite",
+      "size_bytes": 53248,
+      "sha256": "b2a52e3c4f926142eb86ccae53daefc3ac0f0e58f0bd474445427bf97edaef8c"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_10_gabriella.sqlite",
+      "size_bytes": 53248,
+      "sha256": "aa5e81db4f95f5867b2180046a17164111ca9241856f9271193493d43180000a"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_11_jane.sqlite",
+      "size_bytes": 53248,
+      "sha256": "e9b0d2df7b5dabc8a0b82d39bf7611c78324993821088182a80ba3a97d02faae"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_12a_miss_root_day.sqlite",
+      "size_bytes": 53248,
+      "sha256": "706a3d92eba8a87a38e31cc3f9153c1627d583e33efb5fd30ac65c9a22db9450"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_12b_la_siren_night.sqlite",
+      "size_bytes": 53248,
+      "sha256": "d0aee10ed88caedbc8104b846ad5cf82fc5bc6cacde960598c8ac8b42b2d5098"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_13_olette.sqlite",
+      "size_bytes": 53248,
+      "sha256": "f53ecb04374d5a828a33f050a8c47fee28a6ddb2f7191de4c4eb7fbafbd541a5"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_14a_angela_immutable.sqlite",
+      "size_bytes": 53248,
+      "sha256": "5c5f5702a2e0f5beb522bfcce097b3f15a2ec749f1142247d9460f562a5f9064"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_14b_rusla.sqlite",
+      "size_bytes": 53248,
+      "sha256": "27037cc96462e9d09a5b3a5188790684fb9b97e791f7247bc367f488d70e9004"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_15a_octavia.sqlite",
+      "size_bytes": 53248,
+      "sha256": "ac0cf01cfc29cffd8f1428d1d2dc597129fa0f1df8ac23f0149f6ff34b74e98c"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_15b_orchid.sqlite",
+      "size_bytes": 53248,
+      "sha256": "f4beecfb3e6fc509455e7ac4dee3564bb6774b89acd7363024296e2bd47010a5"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_16a_ophelia.sqlite",
+      "size_bytes": 53248,
+      "sha256": "7178eb4e30fdf3cc91b280e28a10e4bfa988da2f89457259b93ab6f3aa583c0d"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_16b_vixen.sqlite",
+      "size_bytes": 53248,
+      "sha256": "66bde715c1c7bfb19d8dc959a6ebb75a3138cb6ccada73cdb7025010529ac7be"
+    },
+    {
+      "path": "fixtures/bay21_leaves_partial/char_17a_rook_m14b_anthro.sqlite",
+      "size_bytes": 53248,
+      "sha256": "ca7c8f843f3d605a4b2abb61baa5da267caee54adf0a976f84e5949989ac983f"
+    },
+    {
+      "path": "fixtures/seed_fixture_dbs.py",
+      "size_bytes": 18059,
+      "sha256": "b23a4c8d55909d69a1580ea36de11fd7ac4034d2132b26c311f8ae60544737c5"
+    },
+    {
+      "path": "fixtures/vesper_wedding_master_1a_5a_fixture.sqlite",
+      "size_bytes": 356352,
+      "sha256": "2d3f9f526edfc4257681b189fe5086cf7e11e1ea15e3b71631f0b7237a88d7d7"
+    },
+    {
+      "path": "openspec/changes/wedding-ssot-canon-1a-5a/.openspec.yaml",
+      "size_bytes": 355,
+      "sha256": "0a9fb729b58431f33b41ad25a0bbc3dcbbef2c27a8e57ab2aa1b0af933a2da6e"
+    },
+    {
+      "path": "openspec/changes/wedding-ssot-canon-1a-5a/design.md",
+      "size_bytes": 7190,
+      "sha256": "523e10ebac74a982ba3a140f95c70ed2f94a12a25e44b013419156c308ce117b"
+    },
+    {
+      "path": "openspec/changes/wedding-ssot-canon-1a-5a/proposal.md",
+      "size_bytes": 5394,
+      "sha256": "8feae9c3e3dbe966c77089446a1a66511a5d55fd5ced8b306b92e8aed98f1a07"
+    },
+    {
+      "path": "openspec/changes/wedding-ssot-canon-1a-5a/specs/sqlite-ssot-and-canon/spec.md",
+      "size_bytes": 6160,
+      "sha256": "b435e5653d6dbc138079fb0d5ec9cdd178e12eba9b95196d9aaa42fab636edee"
+    },
+    {
+      "path": "openspec/changes/wedding-ssot-canon-1a-5a/tasks.md",
+      "size_bytes": 2549,
+      "sha256": "f478240d08e8c08621e891cd2eba07e0ab565445b84b5ce2e773b97537de3bcf"
+    },
+    {
+      "path": "openspec/config.yaml",
+      "size_bytes": 702,
+      "sha256": "5894c1c5e58ae16b8272fcd33ad5af8438e50ee28edd497cf860c7728c65692b"
+    },
+    {
+      "path": "openspec/specs/sqlite-ssot-and-canon/spec.md",
+      "size_bytes": 6160,
+      "sha256": "b435e5653d6dbc138079fb0d5ec9cdd178e12eba9b95196d9aaa42fab636edee"
+    },
+    {
+      "path": "scripts/openspec_spark_validator.py",
+      "size_bytes": 6564,
+      "sha256": "8d7e2381579ad8f730c7a4eaa741b9cac87339cc46ea7cff20feca1fe76ca454"
+    },
+    {
+      "path": "sql/bay21_leaf_v3_2_schema.sql",
+      "size_bytes": 2462,
+      "sha256": "37b1fd464ea5fc4b9b4cd9ba4736df7ac4fe3033d2aefe447ddd047e4bda129e"
+    },
+    {
+      "path": "sql/unified_vesper_wedding_master_1a_5a_schema.sql",
+      "size_bytes": 29535,
+      "sha256": "096a993e1ad748172fead7be710332ecb809a2ad93976266c59c8d823dd4fda7"
+    },
+    {
+      "path": "verify_1a_5a_offline.py",
+      "size_bytes": 18583,
+      "sha256": "4be08b2644caff6e1033eedb49773e3240b2dce405392e3a85e74a5c0d917dc8"
+    }
+  ]
+}

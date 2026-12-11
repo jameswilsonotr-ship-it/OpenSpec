@@ -1,0 +1,10 @@
+schema: spec-driven
+created: "2026-12-11"
+goal: "Compile CinC Bunny's four locked Testing Bay A (Indiana Senate SD-29 / Hoosier Forward SD-29 Exploratory Committee) decisions into a validated OpenSpec change package: side-by-side $100/$500 CFA-1 compliance gates, partitioned Primary/General/Locked-Reserve budget pools ($285,000), automated CFA-11 48-hour treasurer-alert webhooks, and on-demand reassemble_shards.py archive access with post-proof SQLite index deferral."
+affected_areas:
+  - "02_IED_FILING_COMPLIANCE_MATRIX.csv"
+  - "03_PRECINCT_BUDGET_MODEL.json"
+  - "01_CAMPAIGN_CHARTER_IN_SD29.md"
+  - "04_FIELD_AND_DIGITAL_OPS_CHECKLIST.md"
+  - "shards/05_PRECINCT_VOTER_MODEL_ARCHIVE.bin.SHARD_MANIFEST.json"
+  - "shards/reassemble_shards.py"
