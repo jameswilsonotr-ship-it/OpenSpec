@@ -13,7 +13,7 @@ FLEET_CHANGES = [
 
 def main() -> int:
     repo = Path(__file__).resolve().parents[2]
-    validator = repo / "skills" / "openspec-explore" / "scripts" / "openspec_spark_validator.py"
+    validator = repo / "openspec" / "changes" / "crossplay-output-contract" / "skill-package" / "scripts" / "openspec_spark_validator.py"
     with tempfile.TemporaryDirectory() as td:
         troot = Path(td)
         (troot / "openspec" / "changes").mkdir(parents=True)
