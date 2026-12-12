@@ -85,11 +85,8 @@ jobs:
             label: linux-bash
             node: '22.20.0'
             vitest_workers: 4
-          - os: macos-latest
-            shell: bash
-            label: macos-bash
-            node: '22.20.0'
-            vitest_workers: 3 # macos-latest runners have 3 vCPUs
+          # macos-latest removed: free-tier runners never assign, job always cancelled.
+          # Linux + Windows matrix covers the CLI.
           - os: windows-latest
             shell: pwsh
             label: windows-pwsh
